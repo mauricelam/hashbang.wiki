@@ -1,8 +1,8 @@
-`command`
+`@command`
 ---------
 
-## `command.delegator`
-### `NoMatchingDelegate`
+## `@command.delegator`
+## `NoMatchingDelegate`
 
 `Argument`
 ----------

@@ -59,4 +59,4 @@ class Version:
 
 This would add the `VersionArgument` into the parser. `HashbangCommand.arguments`, is a dictionary of `{name: (param, argument)}`. `version` is the parameter definition from `inspect.signature()`. But since this argument doesn't map to any parameter in the decorated function, we can just pass `None`. `argument` is the argument object, which we will use the `VersionArgument` class we implemented above.
 
-In fact, `VersionArgument` and `Version` can be combined into the same class, so it would just pass `self` in the `arguments` dict. To see the complete version of that, go to `tests/extension/version.py`
+In fact, `VersionArgument` and `Version` can be combined into the same class, so it would just pass `self` in the `arguments` dict. To see the complete version of that, visit `tests/extension/version.py`

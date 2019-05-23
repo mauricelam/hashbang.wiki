@@ -63,6 +63,7 @@ In fact, `VersionArgument` and `Version` can be combined into the same class, so
 
 <details><summary>Complete <code>Version</code> extension</summary>
 
+```python3
 class Version(Argument):
   def __init__(self, version):
     super().__init__()
@@ -76,5 +77,6 @@ class Version(Argument):
         '--version',
         action='version',
         version=self.version)
+```
 
 </details>

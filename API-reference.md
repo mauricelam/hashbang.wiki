@@ -38,6 +38,59 @@ def main(arg1, *, flag1=False):
     # Do stuff
 ```
 
+## API
+
+```python3
+@command(*extensions,
+         prog=None, formatter_class=None, allow_abbrev=True,
+         return_value_processor=None, exception_handler=None)
+```
+
+### Keyword arguments parsed to `argparse.ArgumentParser()`
+- `prog` - The program name as a string. This is used in the usage and help
+  messages.
+- `formatter_class` - Formatter for the help message, which controls
+  behaviors like dedenting and string wrapping. See
+  [`argparse`](https://docs.python.org/3/library/argparse.html#formatter-class)
+  for details.
+- `allow-abbrev` - (Python 3.5 or above only) Allows long options to be
+  abbreviated if the abbreviation is unambiguous. Default is `True`. When
+  this is `True`, the parser will perform a prefix match on flags, and if
+  there is only one match it will be treated as the flag. For example, in
+  the function `def main(*, foo, bar, baz)`, `--f` will match `--foo`,
+  whereas `--ba` will raise an exception.
+
+### Other keyword arguments
+- `return_value_processor` - A callable that takes the return value of the
+  decorated function and processes it. When this is `None`, the default
+  implementation is used, which is to `print()` the result to stdout.
+
+```python3
+def _default_return_value_processor(val):
+    if val is not None:
+        print(val)
+```
+
+- `exception_handler` - A callable that takes the exception raised by the
+  decorated function and processes it. This method should re-raise any
+  exceptions it does not handle. When this is `None`, the default
+  implementation is used, which is to handle
+  `subprocess.CalledProcessError`, `NoMatchingDelegate`, and
+  `KeyboardInterrupt` to print the error messages instead of printing the
+  entire stack trace.
+
+```python3
+def _default_exception_handler(exception):
+    try:
+        raise exception
+    except (subprocess.CalledProcessError, RuntimeError) as e:
+        print('Error:', str(e), file=sys.stderr)
+    except NoMatchingDelegate as e:
+        print(str(e), file=sys.stderr)
+    except KeyboardInterrupt as e:
+        print('^C', file=sys.stderr)
+```
+
 #### Using extensions
 
 `@command` can also optionally take extensions as positional arguments, and
@@ -55,8 +108,82 @@ def main(arg, *, flag=False):
 
 `Argument`
 ----------
+The `Argument` class allows additional configurations to be added to the
+argument. It can be added in one of the following two ways:
 
-### `@command.delegator`
+1. As decorator parameter
+```python3
+@command(
+  Argument('arg', choices=('one', 'two')),
+  Argument('flag', aliases=('f', 'F')))
+def main(arg, *, flag):
+    # Do stuff
+```
+
+As many arguments as needed can be added to the `@command` decorator, in
+any order. Just ensure that the first argument of `Argument` matches the
+name of the function parameter.
+
+2. As argument annotation, as defined in
+   [PEP 3107](https://www.python.org/dev/peps/pep-3107/).
+```python3
+def main(
+        arg: Argument(choices=('one', 'two')),
+        *,
+        flag: Argument(aliases=('f', 'F'))):
+    # Do stuff
+```
+
+There is no behavioral difference between these two ways in hashbang. I
+find the second way to be slightly more pleasing to the eye and reduces
+repetition, but it may go away in future versions of Python from
+[PEP 563](https://www.python.org/dev/peps/pep-0563/#non-typing-usage-of-annotations).
+Hence the first way is also provided, and is the encouraged way to specify
+`Argument` configurations.
+
+```python3
+Argument(name=None, *, choices=None, completer=None, aliases=(), help=None,
+         type=None, remainder=False)
+```
+- `name` - The name of the argument. This is required when using `Argument`
+  as a parameter to `@command`, and it must match the name of a parameter
+  in the decorated function. When using `Argument` as an argument
+  annotation, `name` should be omitted, and will be ignored if specified.
+- `choices` - A sequence of strings that corresponds to the possible values
+  of the argument. This is used in both the help message and in tab
+  completion.
+- `completer` - A callable with the keyword arguments `prefix`, `action`,
+  `parser`, and `parsed_args`. This callable should return a list of
+  possible completion values. This is only used in tab-completion.
+  - `prefix`: The prefix text of the last word before the cursor on the
+    command line. For dynamic completers, this can be used to reduce the
+    work required to generate possible completions.
+  - `action`: The `argparse.Action` instance that this completer was called
+    for.
+  - `parser`: The `argparse.ArgumentParser` instance that the action was
+    taken by.
+  - `parsed_args`: The result of argument parsing so far (the
+    `argparse.Namespace` args object normally returned by
+    `ArgumentParser.parse_args()`).
+- `aliases` - A sequence of strings that are aliases of this argument. This
+  is only applicable to optional arguments. For example, if an argument
+  `foobar` has aliases `('f', 'eggspam')`, then `--foobar`, `-f`, and
+  `--eggspam` will all do the same thing. Notice that if an alias is only
+  one character, only one dash is added before it.
+- `help` - The string help message for this argument.
+- `type` - A callable takes a single string input from command line, and
+  returns the converted value. A common usage is to use `int` or `float` to
+  convert to the desired type. `argparse.FileType` can also be used here.
+  This can also be used to validate the input, but raising an exception if
+  the input doesn't match expectations.
+- `remainder` - Boolean indicating whether this is argument should capture
+  all remainders from command line, including unparsed optional arguments.
+  This is applicable only to the var positional argument `*arg`. Default
+  value is `False`, unless the argument is named `_REMAINDER_`, in which
+  case remainder is `True`.
+
+`@command.delegator`
+--------------------
 
 `@command.delegator` works the same way as a `@command`, but when `--help`
 or tab-completion is invoked, instead of running its own help or completion

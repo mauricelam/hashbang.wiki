@@ -21,14 +21,16 @@ the wrapped function.
   argument list, are interpreted as optional arguments, or sometimes known
   as flags. By default the argument name is taken as the flag name, with
   any trailing underscores (`_`) stripped out. For example, if the
-  parameter name is `foo`, the flag name is `--foo`. The action of the
-  flag varies by the type of the default value. If the default value is
-  `False`, the action will be `argparse`'s `store_true`, which means the
-  parameter's value will be `True` if `--foo` is specified, or `False`
-  otherwise. Similarly, if the default value is `True`, the parameter value
-  will be `True` unless `--nofoo` is specified. If the default value is not
-  a bool, optional argument value will be assigned to the parameter. For
-  example, `--foo bar` will set the value of `foo` to `bar`.
+  parameter name is `foo`, the flag name is `--foo`.
+
+  The action of the flag varies by the type of the default value. If the
+  default value is `False`, the action will be `argparse`'s `store_true`,
+  which means the parameter's value will be `True` if `--foo` is specified,
+  or `False` otherwise. Similarly, if the default value is `True`, the
+  parameter value will be `True` unless `--nofoo` is specified. If the
+  default value is not a bool, optional argument value will be assigned to
+  the parameter. For example, `--foo bar` will set the value of `foo` to
+  `bar`.
 
 ```python3
 @command

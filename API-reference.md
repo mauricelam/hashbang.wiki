@@ -15,7 +15,7 @@ Arguments are added according to the parameters of the wrapped function:
 - Positional parameters, which are any parameter before `*` or `*args` in
   the argument list, are interpreted as positional arguments in the parser.
   These arguments can be required if the default values are omitted
-  (`def func(arg)`, or optional if a default value is provided
+  (`def func(arg)`), or optional if a default value is provided
   (`def func(arg=None)`).
 - Variadic parameters, which are parameters in the form `*args`, are
   interpreted as a list argument which will take all the remaining position

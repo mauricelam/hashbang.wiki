@@ -2,8 +2,15 @@
 ---------
 A decorator to add command line parsing functionality to the function. The
 returned function is the same as the original one, but with the `execute`
-function added to it. Arguments are added according to the parameters of
-the wrapped function.
+function added to it. Usage example:
+
+```python3
+@command
+def main(arg1, *, flag1=False):
+    # Do stuff
+```
+
+Arguments are added according to the parameters of the wrapped function:
 
 - Positional parameters, which are any parameter before `*` or `*args` in
   the argument list, are interpreted as positional arguments in the parser.
@@ -31,12 +38,6 @@ the wrapped function.
   default value is not a bool, optional argument value will be assigned to
   the parameter. For example, `--foo bar` will set the value of `foo` to
   `bar`.
-
-```python3
-@command
-def main(arg1, *, flag1=False):
-    # Do stuff
-```
 
 ### API
 
@@ -104,7 +105,6 @@ documentation for `HashbangCommand` below for more.
   exception_handler=handle_exception)
 def main(arg, *, flag=False):
   # Do stuff
-```
 
 `Argument`
 ----------

@@ -38,7 +38,7 @@ def main(arg1, *, flag1=False):
     # Do stuff
 ```
 
-## API
+### API
 
 ```python3
 @command(*extensions,
@@ -46,7 +46,7 @@ def main(arg1, *, flag1=False):
          return_value_processor=None, exception_handler=None)
 ```
 
-### Keyword arguments parsed to `argparse.ArgumentParser()`
+#### Keyword arguments parsed to `argparse.ArgumentParser()`
 - `prog` - The program name as a string. This is used in the usage and help
   messages.
 - `formatter_class` - Formatter for the help message, which controls
@@ -60,7 +60,7 @@ def main(arg1, *, flag1=False):
   the function `def main(*, foo, bar, baz)`, `--f` will match `--foo`,
   whereas `--ba` will raise an exception.
 
-### Other keyword arguments
+#### Other keyword arguments
 - `return_value_processor` - A callable that takes the return value of the
   decorated function and processes it. When this is `None`, the default
   implementation is used, which is to `print()` the result to stdout.

@@ -46,7 +46,7 @@ class VersionArgument(Argument):
       version=self.version)
 ```
 
-By overriding `add_argument` and adding a `--version` argument, any invocation with `--version` will print the version number and exit immediately. To plug this custom `Argument` into the extension, we will implement `Version` as follows:
+By overriding `add_argument` and adding a `--version` argument, any invocation with `--version` will print the version number and exit immediately. The `parser` argument passed to the `add_argument` function is a parser from the [`argparse`](https://docs.python.org/3/library/argparse.html) module. To plug this custom `Argument` into the extension, we will implement `Version` as follows:
 
 ```python3
 class Version:

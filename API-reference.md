@@ -54,8 +54,8 @@ are undesired.
 Also see the `subcommands` function which will is a convenience function to
 create delegating commands based on key-value pairs.
 
-`NoMatchingDelegate`
---------------------
+#### `NoMatchingDelegate`
+An exception that should be raised when implementing a `@command.delegator` when a matching delegator could not be found.
 
 `Argument`
 ----------

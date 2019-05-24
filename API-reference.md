@@ -24,6 +24,7 @@ Arguments are added according to the parameters of the wrapped function:
   `Argument(remainder=True)` is specified. In which case, this argument
   will be a sequence capturing all remaining arguments, including optional
   ones (e.g. `--foo`).
+
 - Keyword parameters, which are any parameter after `*` or `*args` in the
   argument list, are interpreted as optional arguments, or sometimes known
   as flags. By default the argument name is taken as the flag name, with
@@ -166,6 +167,12 @@ Argument(name=None, *, choices=None, completer=None, aliases=(), help=None,
   - `parsed_args`: The result of argument parsing so far (the
     `argparse.Namespace` args object normally returned by
     `ArgumentParser.parse_args()`).
+- `completion_validator` - A callable that takes
+  `(current_input, keyword_to_check_against)` and returns a boolean
+  indicating whether `keyword_to_check_against` should be part of the
+  completion. `current_input` is the partial word that the user tabbed on.
+  `keyword_to_check_against` is one of the choices or output from
+  `completer`. The default validator performs a simple prefix match.
 - `aliases` - A sequence of strings that are aliases of this argument. This
   is only applicable to optional arguments. For example, if an argument
   `foobar` has aliases `('f', 'eggspam')`, then `--foobar`, `-f`, and

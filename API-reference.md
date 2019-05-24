@@ -38,10 +38,20 @@ def main(arg1, *, flag1=False):
     # Do stuff
 ```
 
+#### Using extensions
+
 `@command` can also optionally take extensions as positional arguments, and
 keyword arguments to customize the `HashbangCommand` or the parser. See
 [Extensions](https://github.com/mauricelam/hashbang/wiki/Extensions) and
 documentation for `HashbangCommand` below for more.
+
+```python3
+@command(
+  Argument('arg', choices=('one', 'two')),
+  exception_handler=handle_exception)
+def main(arg, *, flag=False):
+  [...]
+```
 
 ### `@command.delegator`
 

@@ -233,3 +233,48 @@ if __name__ == '__main__':
 
 `HashbangCommand`
 -----------------
+When a function is decorated with `@command`, a `HashbangCommand` is
+created to inspect its function signature, generating the parser, and
+eventually executing the parsing. Its operations are transparent to the
+regular user, but its APIs are useful for developing extensions.
+
+`HashbangCommand` has the following attributes which extensions can use
+to customize the command's behavior:
+- `arguments` - An ordered dictionary of the arguments to add to the
+  `argparse` parser. The order of the arguments should match the order
+  in which they are declared in the function. The order is preserved in the
+  help message.
+
+  The keys of the map are the function names, whereas the values are a
+  pair `(param, argument)`. `param` is the `inspect.Parameter` object,
+  which can be `None` if the argument doesn't correspond to any parameter
+  (i.e. injected by an extension). `argument` is an instance of `Argument`
+  which is responsible for calling `add_argument` to the `argparse` parser.
+- `argparse_kwargs` - a dict of keyword arguments to add to the constructor
+  `argparse.ArgumentParser`.
+- `return_value_processor` - A callable that takes the return value of the
+  decorated function and processes it. When this is `None`, the default
+  implementation is used, which is to `print()` the result to stdout.
+- `exception_handler` - A callable that takes the exception raised by the
+  decorated function and processes it. This method should re-raise any
+  exceptions it does not handle. When this is `None`, the default
+  implementation is used, which is to handle
+  `subprocess.CalledProcessError`, `NoMatchingDelegate`, and
+  `KeyboardInterrupt` to print the error messages instead of printing the
+  entire stack trace.
+
+In addition, the following read-only fields are also available to allow
+extensions to get context on the function this command is running on:
+- `func` - The decorated function
+- `signature` - The `inspect.Signature` object created by inspecting
+  `func`.
+- `extensions` - The list of extensions applied to this command.
+
+### Implementing an extension
+
+Extensions are regular objects implementing the function
+`apply_hashbang_extension(hashbang_cmd)`. This function is called after
+all the information from the decorated function has been gathered,
+before creating the `argparse.ArgumentParser`. Extensions are expected to
+modify one the of attributes described above to modify the behavior of the
+command.

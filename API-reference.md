@@ -105,6 +105,7 @@ documentation for `HashbangCommand` below for more.
   exception_handler=handle_exception)
 def main(arg, *, flag=False):
   # Do stuff
+```
 
 `Argument`
 ----------

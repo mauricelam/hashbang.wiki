@@ -39,7 +39,23 @@ def main(arg1, *, flag1=False):
 ```
 
 ### `@command.delegator`
-### `NoMatchingDelegate`
+
+`@command.delegator` works the same way as a `@command`, but when `--help`
+or tab-completion is invoked, instead of running its own help or completion
+methods immediately, it will first try to delegate to a subcommand, so that
+a command like `git branch --help` will show the help page of `git branch`,
+not `git` itself.
+
+When implementing a delegator, the implementation must either call
+.execute() on another command, or raise NoMatchingDelegate exception. Any
+other side-effects, like printing to the terminal or writing to any files,
+are undesired.
+
+Also see the `subcommands` function which will is a convenience function to
+create delegating commands based on key-value pairs.
+
+`NoMatchingDelegate`
+--------------------
 
 `Argument`
 ----------

@@ -50,7 +50,7 @@ documentation for `HashbangCommand` below for more.
   Argument('arg', choices=('one', 'two')),
   exception_handler=handle_exception)
 def main(arg, *, flag=False):
-  [...]
+  # Do stuff
 ```
 
 ### `@command.delegator`

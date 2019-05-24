@@ -53,6 +53,9 @@ def main(arg, *, flag=False):
   # Do stuff
 ```
 
+`Argument`
+----------
+
 ### `@command.delegator`
 
 `@command.delegator` works the same way as a `@command`, but when `--help`
@@ -72,11 +75,14 @@ create delegating commands based on key-value pairs.
 #### `NoMatchingDelegate`
 An exception that should be raised when implementing a `@command.delegator` when a matching delegator could not be found.
 
-`Argument`
-----------
-
-`subcommands`
--------------
+#### `subcommands`
+A convenience method to create a @command.delegator that delegates using
+the given keyword arguments or pairs. For example, using
+`git = subcommands(commit=commit_func, branch=branch_func)`, a parent
+command "git" with "commit" and "branch" subcommands are created. When
+`git.py commit` is executed, it will call `commit_func.execute(...)` with
+all the remaining arguments. `commit_func` and `branch_func` should also be
+a @command.
 
 `HashbangCommand`
 -----------------

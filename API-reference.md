@@ -38,6 +38,11 @@ def main(arg1, *, flag1=False):
     # Do stuff
 ```
 
+`@command` can also optionally take extensions as positional arguments, and
+keyword arguments to customize the `HashbangCommand` or the parser. See
+[Extensions](https://github.com/mauricelam/hashbang/wiki/Extensions) and
+documentation for `HashbangCommand` below for more.
+
 ### `@command.delegator`
 
 `@command.delegator` works the same way as a `@command`, but when `--help`

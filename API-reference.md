@@ -76,13 +76,32 @@ create delegating commands based on key-value pairs.
 An exception that should be raised when implementing a `@command.delegator` when a matching delegator could not be found.
 
 #### `subcommands`
-A convenience method to create a @command.delegator that delegates using
+A convenience method to create a `@command.delegator` that delegates using
 the given keyword arguments or pairs. For example, using
 `git = subcommands(commit=commit_func, branch=branch_func)`, a parent
 command "git" with "commit" and "branch" subcommands are created. When
 `git.py commit` is executed, it will call `commit_func.execute(...)` with
 all the remaining arguments. `commit_func` and `branch_func` should also be
-a @command.
+a `@command`.
+
+```python3
+@command
+def branch(newbranch=None):
+  if newbranch is None:
+    return '\n'.join(Repository('.').heads.keys())
+  return Repository('.').create_head(newbranch)
+
+@command
+def log(*, max_count=None, graph=False):
+  logs = Repository('.').log()
+  if graph:
+    return format_as_graph(logs)
+  else:
+    return '\n'.join(logs)
+    
+if __name__ == '__main__':
+  subcommands(branch=branch, log=log).execute()
+```
 
 `HashbangCommand`
 -----------------

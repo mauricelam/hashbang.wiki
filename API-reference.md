@@ -277,6 +277,14 @@ extensions to get context on the function this command is running on:
   `func`.
 - `extensions` - The list of extensions applied to this command.
 
+```python3
+execute(args=None)
+```
+The `execute` method is also added to the decorated function, so it can be
+run using `func.execute()`. This method will execute the decorated function
+with the given command line arguments in `args`, or in `sys.argv` if `args`
+is `None`.
+
 ### Implementing an extension
 
 Extensions are regular objects implementing the function

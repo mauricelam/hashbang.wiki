@@ -116,8 +116,8 @@ argument. It can be added in one of the following two ways:
 1. As decorator parameter
 ```python3
 @command(
-  Argument('arg', choices=('one', 'two')),
-  Argument('flag', aliases=('f', 'F')))
+    Argument('arg', choices=('one', 'two')),
+    Argument('flag', aliases=('f', 'F')))
 def main(arg, *, flag):
     # Do stuff
 ```
@@ -144,51 +144,63 @@ Hence the first way is also provided, and is the encouraged way to specify
 `Argument` configurations.
 
 ```python3
-Argument(name=None, *, choices=None, completer=None, aliases=(), help=None,
-         type=None, remainder=False)
+Argument(name=None, *, choices=None, completer=None, aliases=(),
+         append=False, help=None, type=None, required=False,
+         remainder=False)
 ```
-- `name` - The name of the argument. This is required when using `Argument`
-  as a parameter to `@command`, and it must match the name of a parameter
-  in the decorated function. When using `Argument` as an argument
-  annotation, `name` should be omitted, and will be ignored if specified.
-- `choices` - A sequence of strings that corresponds to the possible values
-  of the argument. This is used in both the help message and in tab
-  completion.
-- `completer` - A callable with the keyword arguments `prefix`, `action`,
-  `parser`, and `parsed_args`. This callable should return a list of
-  possible completion values. This is only used in tab-completion.
-  - `prefix`: The prefix text of the last word before the cursor on the
-    command line. For dynamic completers, this can be used to reduce the
-    work required to generate possible completions.
-  - `action`: The `argparse.Action` instance that this completer was called
-    for.
-  - `parser`: The `argparse.ArgumentParser` instance that the action was
-    taken by.
-  - `parsed_args`: The result of argument parsing so far (the
-    `argparse.Namespace` args object normally returned by
-    `ArgumentParser.parse_args()`).
-- `completion_validator` - A callable that takes
-  `(current_input, keyword_to_check_against)` and returns a boolean
-  indicating whether `keyword_to_check_against` should be part of the
-  completion. `current_input` is the partial word that the user tabbed on.
-  `keyword_to_check_against` is one of the choices or output from
-  `completer`. The default validator performs a simple prefix match.
-- `aliases` - A sequence of strings that are aliases of this argument. This
-  is only applicable to optional arguments. For example, if an argument
-  `foobar` has aliases `('f', 'eggspam')`, then `--foobar`, `-f`, and
-  `--eggspam` will all do the same thing. Notice that if an alias is only
-  one character, only one dash is added before it.
-- `help` - The string help message for this argument.
-- `type` - A callable takes a single string input from command line, and
-  returns the converted value. A common usage is to use `int` or `float` to
-  convert to the desired type. `argparse.FileType` can also be used here.
-  This can also be used to validate the input, but raising an exception if
-  the input doesn't match expectations.
-- `remainder` - Boolean indicating whether this is argument should capture
-  all remainders from command line, including unparsed optional arguments.
-  This is applicable only to the var positional argument `*arg`. Default
-  value is `False`, unless the argument is named `_REMAINDER_`, in which
-  case remainder is `True`.
+-   `name` - The name of the argument. This is required when using
+    `Argument` as a parameter to `@command`, and it must match the name of
+    a parameter in the decorated function. When using `Argument` as an
+    argument annotation, `name` should be omitted, and will be ignored if
+    specified.
+-   `choices` - A sequence of strings that corresponds to the possible
+    values of the argument. This is used in both the help message and in
+    tab completion.
+-   `completer` - A callable with the keyword arguments `prefix`, `action`,
+    `parser`, and `parsed_args`. This callable should return a list of
+    possible completion values. This is only used in tab-completion.
+    -   `prefix`: The prefix text of the last word before the cursor on the
+        command line. For dynamic completers, this can be used to reduce
+        the work required to generate possible completions.
+    -   `action`: The `argparse.Action` instance that this completer was
+        called for.
+    -   `parser`: The `argparse.ArgumentParser` instance that the action
+        was taken by.
+    -   `parsed_args`: The result of argument parsing so far (the
+        `argparse.Namespace` args object normally returned by
+        `ArgumentParser.parse_args()`).
+-   `completion_validator` - A callable that takes
+    `(current_input, keyword_to_check_against)` and returns a boolean
+    indicating whether `keyword_to_check_against` should be part of the
+    completion. `current_input` is the partial word that the user tabbed
+    on. `keyword_to_check_against` is one of the choices or output from
+    `completer`. The default validator performs a simple prefix match.
+-   `aliases` - A sequence of strings that are aliases of this argument.
+    This is only applicable to optional arguments. For example, if an
+    argument `foobar` has aliases `('f', 'eggspam')`, then `--foobar`,
+    `-f`, and `--eggspam` will all do the same thing. Notice that if an
+    alias is only one character, only one dash is added before it.
+-   `append` - Whether to append the given arguments to a list instead of
+    overwriting the value. For example, `--val foobar --val eggspam` will
+    create the value `val=['foobar', 'eggspam']`. The default value of this
+    argument should be empty tuple `()` in most typical cases. Non-empty
+    default values are not allowed to avoid the surprising behavior
+    described in https://bugs.python.org/issue16399.
+-   `help` - The string help message for this argument.
+-   `type` - A callable takes a single string input from command line, and
+    returns the converted value. A common usage is to use `int` or `float`
+    to convert to the desired type. `argparse.FileType` can also be used
+    here. This can also be used to validate the input, but raising an
+    exception if the input doesn't match expectations.
+-   `required` - Whether the argument is required. This is applicable only
+    to optional arguments. For boolean flags, you will need to specify
+    either `--flag` or `--noflag` in the command line. For other flags, you
+    must provide a value like `--foo bar`.
+-   `remainder` - Boolean indicating whether this is argument should
+    capture all remainders from command line, including unparsed optional
+    arguments. This is applicable only to the var positional argument
+    `*arg`. Default value is `False`, unless the argument is named
+    `_REMAINDER_`, in which case remainder is `True`.
 
 `@command.delegator`
 --------------------

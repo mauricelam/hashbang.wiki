@@ -202,6 +202,30 @@ Argument(name=None, *, choices=None, completer=None, aliases=(),
     `*arg`. Default value is `False`, unless the argument is named
     `_REMAINDER_`, in which case remainder is `True`.
 
+```python3
+Argument.add_argument(cmd, arg_container, param)
+```
+
+-   `cmd` - The `HashbangCommand` object using this argument. This can
+    be used as a vector for communication across extension instances,
+    or to retrieve values set in the prior call to
+    `apply_hashbang_command`. For example, an argument group can be
+    placed in the command object, and multiple arguments can be added
+    to the same argument group. Any fields added by the argument to
+    this `HashbangCommand` should be prefixed with `_ClassName__` to
+    avoid namespace collision.
+-   `arg_container` - The argument container, which can be an
+    `argparse.ArgumentParser`, or the returned group of
+    `ArgumentParser.add_argument_group()` or
+    `ArgumentParser.add_mutually_exclusive_group()`. The argument
+    implementation should call
+    [`add_argument`](https://docs.python.org/3/library/argparse.html#the-add-argument-method)
+    on this parameter.
+-   `param` - The `inspect.Parameter` object describing the parameter
+    in the Python function. This can be `None` for arguments added by
+    extensions, but is guaranteed to not be `None` for regular
+    arguments.
+
 `@command.delegator`
 --------------------
 

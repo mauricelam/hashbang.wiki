@@ -39,14 +39,14 @@ class VersionArgument(Argument):
     super().__init__()
     self.version = version
 
-  def add_argument(self, cmd, parser, param):
-    parser.add_argument(
+  def add_argument(self, cmd, arg_container, param):
+    arg_container.add_argument(
       '--version',
       action='version',
       version=self.version)
 ```
 
-By overriding `add_argument` and adding a `--version` argument, any invocation with `--version` will print the version number and exit immediately. The `parser` argument passed to the `add_argument` function is a parser from the [`argparse`](https://docs.python.org/3/library/argparse.html) module. To plug this custom `Argument` into the extension, we will implement `Version` as follows:
+By overriding `add_argument` and adding a `--version` argument, any invocation with `--version` will print the version number and exit immediately. The `arg_container` argument passed to the `add_argument` function is a parser-like object from the [`argparse`](https://docs.python.org/3/library/argparse.html) module. To plug this custom `Argument` into the extension, we will implement `Version` as follows:
 
 ```python3
 class Version:
@@ -72,8 +72,8 @@ class Version(Argument):
   def apply_hashbang_extension(self, cmd):
     cmd.arguments['version'] = (None, self)
 
-  def add_argument(self, cmd, parser, param):
-    parser.add_argument(
+  def add_argument(self, cmd, arg_container, param):
+    arg_container.add_argument(
         '--version',
         action='version',
         version=self.version)

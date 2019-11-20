@@ -57,7 +57,7 @@ class Version:
     cmd.arguments['version'] = (None, self.version_arg)
 ```
 
-This would add the `VersionArgument` into the parser. `HashbangCommand.arguments`, is a dictionary of `{name: (param, argument)}`. `version` is the parameter definition from `inspect.signature()`. But since this argument doesn't map to any parameter in the decorated function, we can just pass `None`. `argument` is the argument object, which we will use the `VersionArgument` class we implemented above.
+This would add the `VersionArgument` into the parser. `HashbangCommand.arguments`, is a dictionary of `{name: (param, argument)}`. `param` is the parameter definition from `inspect.signature()`. But since this argument doesn't map to any parameter in the decorated function, we can just pass `None`. `argument` is the argument object, which we will use the `VersionArgument` class we implemented above.
 
 In fact, `VersionArgument` and `Version` can be combined into the same class, so it would just pass `self` in the `arguments` dict. You can see a complete version of that below, or at [`tests/extension/version.py`](https://github.com/mauricelam/hashbang/blob/master/tests/extension/version.py)
 

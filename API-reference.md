@@ -202,8 +202,8 @@ Argument(name=None, *, choices=None, completer=None, aliases=(),
     `*arg`. Default value is `False`, unless the argument is named
     `_REMAINDER_`, in which case remainder is `True`.
 -   `py_only` - Boolean indicating whether this argument is for Python use
-    only. If this is specified, the argument will not be added to the
-    command line parser.
+    only. If this is true, the argument will not be added to the command
+    line parser.
 
 ```python3
 Argument.add_argument(cmd, arg_container, param)
